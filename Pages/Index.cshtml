@@ -1,0 +1,1026 @@
+﻿@page
+@model SiteXelion.Pages.IndexModel
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alexandr Cherniy | Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/site.css" />
+  </head>
+  <body class="gradient-bg text-white min-h-screen overflow-x-hidden">
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 nav-blur bg-slate-900/80 border-b border-white/10"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center pulse-glow"
+            >
+              <span class="text-xl font-bold">A</span>
+            </div>
+            <span class="text-xl font-bold text-gradient">AlexDev</span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center gap-8">
+            <a
+              href="#about"
+              class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              >Обо мне</a
+            >
+            <a
+              href="#skills"
+              class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              >Навыки</a
+            >
+            <a
+              href="#experience"
+              class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              >Опыт</a
+            >
+            <a
+              href="#projects"
+              class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              >Проекты</a
+            >
+            <a
+              href="#contact"
+              class="nav-link px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-sm font-medium hover:shadow-lg hover:shadow-indigo-500/25 transition-all"
+              >Связаться</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="mobile-menu fixed top-16 right-0 w-64 h-[calc(100vh-4rem)] bg-slate-900/95 nav-blur md:hidden"
+      >
+        <div class="flex flex-col p-6 gap-4">
+          <a
+            href="#about"
+            class="mobile-link text-lg font-medium text-gray-300 hover:text-white transition-colors"
+            >Обо мне</a
+          >
+          <a
+            href="#skills"
+            class="mobile-link text-lg font-medium text-gray-300 hover:text-white transition-colors"
+            >Навыки</a
+          >
+          <a
+            href="#experience"
+            class="mobile-link text-lg font-medium text-gray-300 hover:text-white transition-colors"
+            >Опыт</a
+          >
+          <a
+            href="#projects"
+            class="mobile-link text-lg font-medium text-gray-300 hover:text-white transition-colors"
+            >Проекты</a
+          >
+          <a
+            href="#contact"
+            class="mobile-link text-lg font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+            >Связаться</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="relative min-h-screen flex items-center justify-center px-4 pt-16"
+    >
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-left z-10">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-green-400 animate-pulse"
+            ></span>
+            <span class="text-sm text-gray-300">Открыт для новых проектов</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6">
+            Привет, я
+            <span class="glitch text-gradient" data-text="Александр"
+              >Александр</span
+            >
+          </h1>
+
+          <p class="text-xl sm:text-2xl text-gray-400 mb-2">
+            <span id="typingText" class="typing-cursor"></span>
+          </p>
+
+          <p class="text-gray-400 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+            Создаю современные веб-приложения с фокусом на производительность,
+            доступность и впечатляющий пользовательский опыт.
+          </p>
+
+          <!-- Live info from C# -->
+          <div class="mt-6 mx-auto lg:mx-0 max-w-xl">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+              <p class="text-sm text-gray-300">Всего заявок: <strong>@Model.TotalApplications</strong></p>
+              @if (Model.RecentApplications != null && Model.RecentApplications.Any())
+              {
+                <ul class="mt-2 text-sm text-gray-300 space-y-1">
+                  @foreach (var app in Model.RecentApplications)
+                  {
+                    <li>@app.CreatedAt.ToLocalTime().ToString("dd.MM HH:mm") — <span class="font-medium">@app.Name</span>: @app.Message</li>
+                  }
+                </ul>
+              }
+              else
+              {
+                <p class="text-sm text-gray-400 mt-2">Пока заявок нет — возможно скоро появятся!</p>
+              }
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+          >
+            <a
+              href="#projects"
+              class="group px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:shadow-xl hover:shadow-indigo-500/25 transition-all flex items-center justify-center gap-2"
+            >
+              <span>Посмотреть работы</span>
+              <i
+                data-lucide="arrow-right"
+                class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+              ></i>
+            </a>
+            <a
+              href="#contact"
+              class="px-8 py-4 rounded-xl border border-white/20 font-semibold hover:bg-white/5 transition-all flex items-center justify-center gap-2"
+            >
+              <i data-lucide="download" class="w-5 h-5"></i>
+              <span>Скачать CV</span>
+            </a>
+          </div>
+
+          <div
+            class="flex items-center gap-6 mt-12 justify-center lg:justify-start"
+          >
+            <a
+              href="https://github.com/Gridlockk"
+              class="social-link w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-indigo-500/20 hover:border-indigo-500/50 transition-all"
+            >
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+
+            <a
+              href="#contact"
+              class="social-link w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-indigo-500/20 hover:border-indigo-500/50 transition-all"
+            >
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative z-10 hidden lg:block">
+          <div class="relative float">
+            <div
+              class="w-80 h-80 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500/20 to-purple-600/20 backdrop-blur-xl border border-white/10 p-2"
+            >
+              <img
+                src="https://avatars.githubusercontent.com/u/100797324?v=4"
+                alt="Profile"
+                class="w-full h-full object-cover rounded-2xl"
+              />
+            </div>
+
+            <!-- Floating Cards -->
+            <div
+              class="absolute -top-4 -right-4 px-4 py-2 rounded-xl bg-slate-800/90 border border-white/10 backdrop-blur-sm animate-bounce"
+              style="animation-duration: 3s"
+            >
+              <div class="flex items-center gap-2">
+                <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
+                <span class="text-sm font-medium">2+ лет опыта</span>
+              </div>
+            </div>
+
+            <div
+              class="absolute -bottom-4 -left-4 px-4 py-2 rounded-xl bg-slate-800/90 border border-white/10 backdrop-blur-sm animate-bounce"
+              style="animation-duration: 4s"
+            >
+              <div class="flex items-center gap-2">
+                <i data-lucide="zap" class="w-5 h-5 text-yellow-400"></i>
+                <span class="text-sm font-medium">10+ проектов</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400"></i>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <span class="text-indigo-400 font-medium mb-4 block">Обо мне</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            Кто я такой?
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 mx-auto rounded-full"
+          ></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="reveal">
+            <div class="relative">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl transform rotate-3 opacity-20"
+              ></div>
+              <img
+                src="/photo/me.jpg"
+                alt="Workspace"
+                class="relative rounded-3xl w-full"
+              />
+            </div>
+          </div>
+
+          <div class="reveal space-y-6">
+            <p class="text-lg text-gray-300 leading-relaxed">
+              Я
+              <span class="text-indigo-400 font-semibold"
+                >Frontend-разработчик</span
+              >
+              с более чем 2-летним опытом создания современных веб-приложений.
+              Моя страсть — превращать сложные идеи в элегантные, интуитивно
+              понятные интерфейсы.
+            </p>
+
+            <p class="text-lg text-gray-300 leading-relaxed">
+              Специализируюсь на нативном
+              <span class="text-indigo-400 font-semibold">JavaScript</span>
+            </p>
+
+            <div class="grid grid-cols-2 gap-6 pt-6">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div
+                  class="text-3xl font-bold text-gradient mb-1"
+                  data-count="2"
+                >
+                  0
+                </div>
+                <div class="text-sm text-gray-400">Лет опыта</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div
+                  class="text-3xl font-bold text-gradient mb-1"
+                  data-count="10"
+                >
+                  0
+                </div>
+                <div class="text-sm text-gray-400">Завершённых проектов</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div
+                  class="text-3xl font-bold text-gradient mb-1"
+                  data-count="11"
+                >
+                  0
+                </div>
+                <div class="text-sm text-gray-400">Довольных клиентов</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div
+                  class="text-3xl font-bold text-gradient mb-1"
+                  data-count="1000"
+                >
+                  0
+                </div>
+                <div class="text-sm text-gray-400">Чашек кофе ☕</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <span class="text-indigo-400 font-medium mb-4 block">Мои навыки</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            Технологический стек
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 mx-auto rounded-full"
+          ></div>
+        </div>
+
+        <!-- Skills Categories -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Frontend -->
+          <div
+            class="reveal skill-card p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="layout" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Frontend</h3>
+            <div class="space-y-3">
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>HTML5 / CSS3</span>
+                  <span class="text-indigo-400">95%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-orange-500 to-red-500 rounded-full"
+                    data-width="95%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>JavaScript (ES6+)</span>
+                  <span class="text-indigo-400">90%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-orange-500 to-red-500 rounded-full"
+                    data-width="90%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>TypeScript</span>
+                  <span class="text-indigo-400">85%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-orange-500 to-red-500 rounded-full"
+                    data-width="85%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>React / Next.js</span>
+                  <span class="text-indigo-400">92%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-orange-500 to-red-500 rounded-full"
+                    data-width="92%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Styling -->
+          <div
+            class="reveal skill-card p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="palette" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Стилизация</h3>
+            <div class="space-y-3">
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Tailwind CSS</span>
+                  <span class="text-indigo-400">95%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                    data-width="95%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>SASS / SCSS</span>
+                  <span class="text-indigo-400">88%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                    data-width="88%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Styled Components</span>
+                  <span class="text-indigo-400">85%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                    data-width="85%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Framer Motion</span>
+                  <span class="text-indigo-400">80%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                    data-width="80%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div
+            class="reveal skill-card p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4"
+            >
+              <i data-lucide="wrench" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Инструменты</h3>
+            <div class="space-y-3">
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Git / GitHub</span>
+                  <span class="text-indigo-400">90%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+                    data-width="90%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Webpack / Vite</span>
+                  <span class="text-indigo-400">85%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+                    data-width="85%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Figma</span>
+                  <span class="text-indigo-400">75%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+                    data-width="75%"
+                  ></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Docker</span>
+                  <span class="text-indigo-400">70%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    class="progress-bar h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+                    data-width="70%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Icons -->
+        <div class="reveal mt-16">
+          <p class="text-center text-gray-400 mb-8">Также работаю с</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">Vue.js</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">Angular</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">Node.js</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">GraphQL</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">PostgreSQL</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">MongoDB</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">Redis</span>
+            </div>
+            <div
+              class="tech-icon px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all cursor-pointer"
+            >
+              <span class="font-medium">AWS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <span class="text-indigo-400 font-medium mb-4 block"
+            >Опыт работы</span
+          >
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            Мой путь
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 mx-auto rounded-full"
+          ></div>
+        </div>
+
+        <div class="relative">
+          <!-- Timeline Line -->
+          <div
+            class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-indigo-500 to-purple-600 hidden lg:block"
+          ></div>
+
+          <!-- Experience Items -->
+          <div class="space-y-12">
+            <!-- Item 1 -->
+            <div
+              class="reveal relative lg:grid lg:grid-cols-2 lg:gap-8 items-center"
+            >
+              <div class="lg:text-right lg:pr-12 mb-4 lg:mb-0">
+                <div
+                  class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-indigo-500/50 transition-all"
+                >
+                  <span class="text-indigo-400 text-sm font-medium"
+                    >2026 — Настоящее время</span
+                  >
+                  <h3 class="text-xl font-bold mt-2 mb-2">
+                    Студент-разработчик / Junior Frontend
+                  </h3>
+                  <p class="text-gray-400 text-sm mb-3">
+                    Изучаю веб-разработку и создаю собственные проекты.
+                  </p>
+                  <p class="text-gray-300 text-sm">
+                    Практикуюсь в HTML, CSS, JavaScript и React. Разрабатываю
+                    pet-проекты и интерфейсы, изучаю backend на C# и ASP.NET.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-indigo-500 border-4 border-slate-900"
+              ></div>
+              <div class="lg:pl-12 hidden lg:block"></div>
+            </div>
+
+            <!-- Item 2 -->
+            <div
+              class="reveal relative lg:grid lg:grid-cols-2 lg:gap-8 items-center"
+            >
+              <div class="lg:pr-12 hidden lg:block"></div>
+              <div
+                class="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 border-4 border-slate-900"
+              ></div>
+              <div class="lg:pl-12">
+                <div
+                  class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-purple-500/50 transition-all"
+                >
+                  <span class="text-purple-400 text-sm font-medium"
+                    >2024 — 2025</span
+                  >
+                  <h3 class="text-xl font-bold mt-2 mb-2">
+                    Начало пути в программировании
+                  </h3>
+                  <p class="text-gray-400 text-sm mb-3">
+                    Освоение основ веб-разработки: HTML, CSS, JavaScript.
+                  </p>
+                  <p class="text-gray-300 text-sm">
+                    Создание первых сайтов и лендингов. Работа с Git и GitHub.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div
+              class="reveal relative lg:grid lg:grid-cols-2 lg:gap-8 items-center"
+            >
+              <div class="lg:text-right lg:pr-12 mb-4 lg:mb-0">
+                <div
+                  class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-pink-500/50 transition-all"
+                >
+                  <span class="text-pink-400 text-sm font-medium"
+                    >2023 — 2024</span
+                  >
+                  <h3 class="text-xl font-bold mt-2 mb-2">
+                    Интерес к IT и разработке
+                  </h3>
+                  <p class="text-gray-400 text-sm mb-3">
+                    Изучение основ программирования.
+                  </p>
+                  <p class="text-gray-300 text-sm">
+                    Знакомство с Python и C#. Создание простых программ и
+                    учебных проектов.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-pink-500 border-4 border-slate-900"
+              ></div>
+              <div class="lg:pl-12 hidden lg:block"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <span class="text-indigo-400 font-medium mb-4 block">Портфолио</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            Избранные проекты
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 mx-auto rounded-full"
+          ></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div
+            class="reveal project-card group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="/photo/proj1.png"
+                alt="Project 1"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"
+              ></div>
+            </div>
+            <div class="p-6">
+              <div class="flex gap-2 mb-3">
+                <span
+                  class="px-3 py-1 rounded-full text-xs bg-indigo-500/20 text-indigo-300"
+                  >C#</span
+                >
+                <span 
+                  class="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-300"
+                  >WPF</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">TT downloader</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Оконное c# приложение для скачивания видео с ТТ. Писалось как проверка и поиск обхода блокировки на скачивание при прямом запросе к серверу.
+              </p>
+              <div class="flex gap-3">
+                
+                <a
+                  href="https://github.com/Gridlockk/TTDownloader-CSharp"
+                  class="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="reveal project-card group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="photo/proj2.png"
+                alt="Project 2"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"
+              ></div>
+            </div>
+            <div class="p-6">
+              <div class="flex gap-2 mb-3">
+                <span
+                  class="px-3 py-1 rounded-full text-xs bg-cyan-500/20 text-cyan-300"
+                  >С++</span
+                >
+                <span
+                  class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300"
+                  >WinAPI</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">CsGo Cheat</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Реализация внешнего триггерного модуля на языке C++ с применением методов прямого доступа к памяти игрового процесса и использованием низкоуровневых механизмов взаимодействия с исполняемым процессом
+              </p>
+              <div class="flex gap-3">
+               
+                <a
+                  href="https://github.com/Gridlockk/CSGO-Iternal-TriggerBot"
+                  class="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="reveal project-card group relative rounded-2xl overflow-hidden bg-white/5 border border-white/10"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="http://static.photos/technology/640x360/3"
+                alt="Project 3"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"
+              ></div>
+            </div>
+            <div class="p-6">
+              <div class="flex gap-2 mb-3">
+                <span
+                  class="px-3 py-1 rounded-full text-xs bg-orange-500/20 text-orange-300"
+                  >Python</span
+                >
+                <span
+                  class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300"
+                  >Telethon</span
+                >
+              </div>
+              <h3 class="text-xl font-bold mb-2">Tg UserBot</h3>
+              <p class="text-gray-400 text-sm mb-4">
+UserBot, выполняющий пользовательские команды и перехватывающий событие удаления сообщений, с последующим уведомлением клиента о том, кто, где и когда удалил сообщение              </p>
+              <div class="flex gap-3">
+               
+                <a
+                  href="https://github.com/Gridlockk/Tglogger"
+                  class="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal text-center mt-12">
+          <a
+            href="#"
+            class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/20 font-semibold hover:bg-white/5 transition-all"
+          >
+            <span>Смотреть все проекты</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <span class="text-indigo-400 font-medium mb-4 block">Контакты</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            Давайте работать вместе
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 mx-auto rounded-full"
+          ></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Contact Info -->
+          <div class="reveal space-y-8">
+            <p class="text-lg text-gray-300">
+              Готов к новым интересным проектам и сотрудничеству. Напишите мне —
+              обсудим вашу идею!
+            </p>
+
+            <div class="space-y-4">
+              <a
+                href="mailto:alex@example.com"
+                class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all group"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center group-hover:bg-indigo-500/30 transition-colors"
+                >
+                  <i data-lucide="mail" class="w-6 h-6 text-indigo-400"></i>
+                </div>
+                <div>
+                  <div class="text-sm text-gray-400">Email</div>
+                  <div class="font-medium">mr.grids@yandex.ru</div>
+                </div>
+              </a>
+
+              <a
+                href="tel:+79991234567"
+                class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-all group"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/30 transition-colors"
+                >
+                  <i data-lucide="phone" class="w-6 h-6 text-purple-400"></i>
+                </div>
+                <div>
+                  <div class="text-sm text-gray-400">Телефон</div>
+                  <div class="font-medium">+373 (775) 27-930</div>
+                </div>
+              </a>
+
+              <div
+                class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center"
+                >
+                  <i data-lucide="map-pin" class="w-6 h-6 text-pink-400"></i>
+                </div>
+                <div>
+                  <div class="text-sm text-gray-400">Локация</div>
+                  <div class="font-medium">Moldova</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <a
+                href="https://github.com/Gridlockk"
+                class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-indigo-500/20 hover:border-indigo-500/50 transition-all"
+              >
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+            
+             
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="reveal">
+            <form
+              id="contactForm"
+              method="post"
+              asp-page-handler="Submit"
+              class="p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+            >
+              @Html.AntiForgeryToken()
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-400 mb-2"
+                    >Имя</label
+                  >
+                  <input
+                    type="text"
+                    name="NewApplication.Name"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-indigo-500 focus:outline-none transition-colors"
+                    placeholder="Ваше имя"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-400 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    name="NewApplication.Email"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-indigo-500 focus:outline-none transition-colors"
+                    placeholder="your@email.com"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-400 mb-2"
+                    >Сообщение</label
+                  >
+                  <textarea
+                    rows="4"
+                    name="NewApplication.Message"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-indigo-500 focus:outline-none transition-colors resize-none"
+                    placeholder="Расскажите о вашем проекте..."
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:shadow-xl hover:shadow-indigo-500/25 transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Отправить сообщение</span>
+                  <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center"
+          >
+            <span class="text-sm font-bold">A</span>
+          </div>
+          <span class="font-bold text-gradient">AlexDev</span>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2026 Александр Черный. Все права защищены.
+        </p>
+        <div class="flex items-center gap-2 text-sm text-gray-400">
+          <span>Сделано с</span>
+          <i data-lucide="heart" class="w-4 h-4 text-red-500 fill-red-500"></i>
+          <span>и много кофе</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-8 right-8 px-6 py-4 rounded-xl bg-green-500/90 text-white font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2"
+    >
+      <i data-lucide="check-circle" class="w-5 h-5"></i>
+      <span>Сообщение отправлено!</span>
+    </div>
+    <script src="/js/site.js"></script>
+  </body>
+</html>
